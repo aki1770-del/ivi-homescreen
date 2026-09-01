@@ -14,11 +14,6 @@ name: ihs-shared
 #    at shared/abi/libihs_shared.so.abi; the job bootstraps it on first run.
 
 on:
-  # ⚑ 2026-09-01 (fork-local). Added by us: this workflow had no manual
-  # trigger, so after it went red on 2026-07-25 there was NO way to re-run it
-  # and re-measure — the only paths in were a PR or a push touching shared/**.
-  # A job that can fail but cannot be re-asked is a verdict frozen in time.
-  workflow_dispatch:
   pull_request:
     paths:
       - 'shared/**'
